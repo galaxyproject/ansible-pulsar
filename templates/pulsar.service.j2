@@ -11,7 +11,7 @@ After=syslog.target
 {% endfor %}
 
 [Service]
-UMask=022
+UMask=027
 Type=simple
 {% if pulsar_systemd_root %}
 User={{ __pulsar_user_name }}
