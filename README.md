@@ -92,6 +92,9 @@ For details about the Pulsar application configuration options, consult the [Pul
 - `pulsar_group`: Common group between the pulsar user and privilege separation user. If set directories containing
   potentially sensitive information such as the pulsar config file will be created group- but not world-readable.
   Otherwise, directories are created world-readable.
+- `pulsar_dir_mode`: Mode of the directories this role creates, overriding the group- or world-readable default above.
+  For example, `"0700"` when the pulsar user and privilege separation user are the same and the directories should not
+  be readable by its group.
 - `pulsar_create_user` (default: `no`): Create the pulsar user. Running as a dedicated user is a best practice, but most
   production pulsar instances submitting jobs to a cluster will manage users in a directory service (e.g.  LDAP). This
   option is useful for standalone servers. Requires superuser privileges.
