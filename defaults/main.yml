@@ -139,6 +139,10 @@ pulsar_privsep_user: root
 # on most Linux systems, just set this to the same value as `pulsar_user` if you want to enable this feature.
 #pulsar_group:
 
+# Mode of the directories this role creates. By default they are group-readable if the pulsar user and privilege
+# separation user share a group, and world-readable otherwise.
+#pulsar_dir_mode:
+
 # Because these vars can be either a bare username or a dict
 __pulsar_user_name: "{{ pulsar_user.name | default(pulsar_user) }}"
 __pulsar_privsep_user_name: "{{ pulsar_privsep_user.name | default(pulsar_privsep_user) }}"

@@ -15,7 +15,7 @@
     - name: Get group names for pulsar users
       getent:
         database: group
-        key: "{{ item.ansible_facts.getent_passwd[item.invocation.module_args.key][2] }}"
+        key: "{{ item.ansible_facts.getent_passwd[item.item][2] }}"
       with_items: "{{ __pulsar_passwd_result.results }}"
       loop_control:
         label: "{{ item.item }}"
@@ -29,7 +29,7 @@
 
     - name: Determine whether to restrict to group permissions
       set_fact:
-        __pulsar_dir_perms: "{{ '0750' if __pulsar_user_group == __pulsar_privsep_user_group else '0755' }}"
+        __pulsar_dir_perms: "{{ pulsar_dir_mode | default('0750' if __pulsar_user_group == __pulsar_privsep_user_group else '0755') }}"
 
     # try to become root. if you need something fancier, don't use the role and write your own
     - name: Create pulsar_root
